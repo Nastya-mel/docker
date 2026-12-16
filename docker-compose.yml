@@ -2,7 +2,6 @@ services:
   app:
     build:
       context: .
-      dockerfile: Dockerfile
-    volumes:
-      - ./app:/app
+      dockerfile: Dockerfile.production
+    image: nastamelanceva/docker
     command: make test
