@@ -36,4 +36,5 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME }}/js-fastify-blog:${{ github.sha }}
 
       - name: Write digest to job summary
-        run: echo "Published Image Digest: `${{ steps.docker_build.outputs.digest }}`" >> $GITHUB_STEP_SUMMARY
+        run: echo "Published Image Digest: ${{ steps.docker_build.outputs.digest }}" >> $GITHUB_STEP_SUMMARY
+
