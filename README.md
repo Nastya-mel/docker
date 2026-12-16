@@ -1,6 +1,6 @@
 # JS Fastify Blog
 
-[![Build and Push](https://github.com)](https://github.com)
+[![Build and Push](https://github.com/Nastya-mel/docker/actions/workflows/push.yml/badge.svg)](https://github.com/Nastya-mel/docker/actions/workflows/push.yml)
 
 ## Системные требования
 - Docker
@@ -24,7 +24,7 @@ make ci
 ```
 
 ## Образ на Docker Hub
-Образ: `https://docker.com`
+Образ: https://hub.docker.com/r/nastamelanceva269/js-fastify-blog
 
 Проверить коммит сборки:
 ```bash
