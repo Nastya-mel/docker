@@ -1,3 +1,8 @@
 node_modules
 dist
 database
+.env
+
+node_modules/
+database/
+.env

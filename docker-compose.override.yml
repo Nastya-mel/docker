@@ -4,7 +4,15 @@ services:
       context: .
       dockerfile: Dockerfile
     volumes:
-      - ./app:/app
+      - .:/app
+    command: make -C app dev
+
+  caddy:
+    image: caddy:latest
     ports:
-      - "8080:8080"
-    command: make dev
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./services/caddy/Caddyfile:/etc/caddy/Caddyfile
+    depends_on:
+      - app

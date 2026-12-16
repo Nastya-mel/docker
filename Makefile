@@ -1,8 +1,14 @@
 setup:
-	docker compose run --rm app make setup
+	cp -n .env.example .env || true
+	docker compose run --rm app make -C app install
 
 dev:
-	docker compose up
+	docker compose up -d
 
-test:
-	docker compose -f docker-compose.yml up --abort-on-container-exit --exit-code-from app
+test: ci
+
+ci:
+	docker compose -p blog-test -f docker-compose.yml run --rm app make test; \
+	status=$$?; \
+	docker compose -p blog-test -f docker-compose.yml down -v; \
+	exit $$status

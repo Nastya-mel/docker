@@ -30,3 +30,10 @@ lint-fix:
 
 test:
 	NODE_ENV=test pnpm --silent test
+
+ci:
+	docker compose -p blog-test -f docker-compose.yml run --rm app make test; \
+	status=$$?; \
+	docker compose -p blog-test -f docker-compose.yml down -v; \
+	exit $$status
+
